@@ -1,3 +1,3 @@
 Routing
 
-updaing as of 1/31/24
+updating as of 1/31/24
