@@ -6,4 +6,4 @@ Welcome to the SEC-350 wiki!
 
 [[Lab 2.2 - Syslog Organization on log01]]
 
-[[Week 3 FW-mgmt & Fw01 configs]]
+[[Week 3 FW-mgmt  Fw01 configs]]
