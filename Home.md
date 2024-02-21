@@ -9,3 +9,5 @@ Welcome to the SEC-350 wiki!
 [[Week 3 FW-mgmt  Fw01 configs]]
 
 [[Lab 3.2 - Wazuh]]
+
+[[Lab 4.1 - Network Firewalls]]
