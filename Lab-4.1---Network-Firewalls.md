@@ -14,35 +14,35 @@ https://docs.vyos.io/en/equuleus/installation/update.html
 
 configure
 # Assign zone to apdater
-set zone-policy zone WAN interface eth0
+`set zone-policy zone WAN interface eth0`
 
-set zone-policy zone DMZ interface eth1
+`set zone-policy zone DMZ interface eth1`
 
-set zone-policy zone LAN interface eth2
+`set zone-policy zone LAN interface eth2`
 
 
 # Set zone to and from
-set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
+`set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'`
 
-set zone-policy zone WAN interface 'eth0'
+`set zone-policy zone WAN interface 'eth0'`
 
-commit
+`commit`
 
-save
+`save`
 
 
 
 **Firewall Rule Creation**
 # Default rules
-`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'`
+``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'``
 
-`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log`
+``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log``
 
 
 # rule 1 is for two conditions, to allow established connections back out again, the second would be to have an open rule where all connections are allowed.
-`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'`
+``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'``
 
-`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'`
+``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'``
 
 
 # Creating a rule
@@ -62,93 +62,93 @@ fw-mgmt
 All commands so far:
 `set firewall name LAN-to-MGMT default-action 'drop'`
 
-set firewall name LAN-to-MGMT enable-default-log
+`set firewall name LAN-to-MGMT enable-default-log`
 
-set firewall name LAN-to-MGMT rule 1 action 'accept'
+`set firewall name LAN-to-MGMT rule 1 action 'accept'`
 
-set firewall name LAN-to-MGMT rule 1 state established 'enable'
+`set firewall name LAN-to-MGMT rule 1 state established 'enable'`
 
-set firewall name LAN-to-MGMT rule 10 action 'accept'
+`set firewall name LAN-to-MGMT rule 10 action 'accept'`
 
-set firewall name LAN-to-MGMT rule 10 description 'wazuh agent communications with wazuh'
+`set firewall name LAN-to-MGMT rule 10 description 'wazuh agent communications with wazuh'`
 
-set firewall name LAN-to-MGMT rule 10 destination address '172.16.200.10'
+`set firewall name LAN-to-MGMT rule 10 destination address '172.16.200.10'`
 
-set firewall name LAN-to-MGMT rule 10 destination port '1514-1515'
+`set firewall name LAN-to-MGMT rule 10 destination port '1514-1515'`
 
-set firewall name LAN-to-MGMT rule 10 protocol 'tcp'
+`set firewall name LAN-to-MGMT rule 10 protocol 'tcp'`
 
-set firewall name LAN-to-MGMT rule 20 action 'accept'
+`set firewall name LAN-to-MGMT rule 20 action 'accept'`
 
-set firewall name LAN-to-MGMT rule 20 description 'Allow 443/tcp from mgmt01 to wazuh'
+`set firewall name LAN-to-MGMT rule 20 description 'Allow 443/tcp from mgmt01 to wazuh'`
 
-set firewall name LAN-to-MGMT rule 20 destination address '172.16.200.10'
+`set firewall name LAN-to-MGMT rule 20 destination address '172.16.200.10'`
 
-set firewall name LAN-to-MGMT rule 20 destination port '443'
+`set firewall name LAN-to-MGMT rule 20 destination port '443'`
 
-set firewall name LAN-to-MGMT rule 20 protocol 'tcp'
+`set firewall name LAN-to-MGMT rule 20 protocol 'tcp'`
 
-set firewall name LAN-to-MGMT rule 20 source address '172.16.150.10'
+`set firewall name LAN-to-MGMT rule 20 source address '172.16.150.10'`
 
-set firewall name LAN-to-MGMT rule 30 action 'accept'
+`set firewall name LAN-to-MGMT rule 30 action 'accept'`
 
-set firewall name LAN-to-MGMT rule 30 description 'Allow ssh from mgmt01 to wazuh'
+`set firewall name LAN-to-MGMT rule 30 description 'Allow ssh from mgmt01 to wazuh'`
 
-set firewall name LAN-to-MGMT rule 30 destination address '172.16.200.10'
+`set firewall name LAN-to-MGMT rule 30 destination address '172.16.200.10'`
 
-set firewall name LAN-to-MGMT rule 30 destination port '22'
+`set firewall name LAN-to-MGMT rule 30 destination port '22'`
 
-set firewall name LAN-to-MGMT rule 30 protocol 'tcp'
+`set firewall name LAN-to-MGMT rule 30 protocol 'tcp'`
 
-set firewall name LAN-to-MGMT rule 30 source address '172.16.150.10'
+`set firewall name LAN-to-MGMT rule 30 source address '172.16.150.10'`
 
-set firewall name MGMT-to-LAN default-action 'drop'
+`set firewall name MGMT-to-LAN default-action 'drop'`
 
-set firewall name MGMT-to-LAN enable-default-log
+`set firewall name MGMT-to-LAN enable-default-log`
 
-set firewall name MGMT-to-LAN rule 1 action 'accept'
+`set firewall name MGMT-to-LAN rule 1 action 'accept'`
 
-set firewall name MGMT-to-LAN rule 1 state established 'enable'
+`set firewall name MGMT-to-LAN rule 1 state established 'enable'`
 
-set firewall name MGMT-to-LAN rule 10 action 'accept'
+`set firewall name MGMT-to-LAN rule 10 action 'accept'`
 
-set firewall name MGMT-to-LAN rule 10 description 'Allow all connections from MGMT to DMZ'
+`set firewall name MGMT-to-LAN rule 10 description 'Allow all connections from MGMT to DMZ'`
 
-set firewall name MGMT-to-LAN rule 10 destination address '172.16.50.0/29'
+`set firewall name MGMT-to-LAN rule 10 destination address '172.16.50.0/29'`
 
-set firewall name MGMT-to-LAN rule 20 action 'accept'
+`set firewall name MGMT-to-LAN rule 20 action 'accept'`
 
-set firewall name MGMT-to-LAN rule 20 description 'Allow all connections from MGMT to LAN'
+`set firewall name MGMT-to-LAN rule 20 description 'Allow all connections from MGMT to LAN'`
 
-set firewall name MGMT-to-LAN rule 20 destination address '172.16.150.0/24'
+`set firewall name MGMT-to-LAN rule 20 destination address '172.16.150.0/24'`
 
-set interfaces ethernet eth0 address '172.16.150.3/24'
+`set interfaces ethernet eth0 address '172.16.150.3/24'`
 
-set interfaces ethernet eth0 description 'SEC350-LAN'
+`set interfaces ethernet eth0 description 'SEC350-LAN'`
 
-set interfaces ethernet eth1 address '172.16.200.2/28'
+`set interfaces ethernet eth1 address '172.16.200.2/28'`
 
-set interfaces ethernet eth1 description 'SEC350-MGMT'
+`set interfaces ethernet eth1 description 'SEC350-MGMT'`
 
-set nat source
+`set nat source`
 
-set protocols rip interface eth0
+`set protocols rip interface eth0`
 
-set protocols rip network '172.16.200.0/28'
+`set protocols rip network '172.16.200.0/28'`
 
-set protocols static route 0.0.0.0/0 next-hop 172.16.150.2
+`set protocols static route 0.0.0.0/0 next-hop 172.16.150.2`
 
-set service dns forwarding allow-from '172.16.200.0/28'
+`set service dns forwarding allow-from '172.16.200.0/28'`
 
-set service dns forwarding listen-address '172.16.200.2'
+`set service dns forwarding listen-address '172.16.200.2'`
 
-set service ssh listen-address '0.0.0.0'
+`set service ssh listen-address '0.0.0.0'`
 
-set system host-name 'fw-mgmt-paul'
+`set system host-name 'fw-mgmt-brandon'`
 
-set system name-server '172.16.150.2'
+`set system name-server '172.16.150.2'`
 
-set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'
+`set zone-policy zone LAN from MGMT firewall name 'MGMT-to-LAN'`
 
 set zone-policy zone LAN interface 'eth0'
 
