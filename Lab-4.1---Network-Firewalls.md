@@ -256,11 +256,7 @@ set interfaces ethernet eth0 description 'SEC350-WAN'
 
 set interfaces ethernet eth1 address '172.16.50.2/29'
 
-set interfaces ethernet eth1 description 'PAUL-DMZ'
-
 set interfaces ethernet eth2 address '172.16.150.2/24'
-
-set interfaces ethernet eth2 description 'PAUL-LAN'
 
 set nat source rule 10 description 'NAT FROM DMZ to WAN'
 
