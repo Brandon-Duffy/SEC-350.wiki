@@ -15,14 +15,21 @@ https://docs.vyos.io/en/equuleus/installation/update.html
 configure
 # Assign zone to apdater
 set zone-policy zone WAN interface eth0
+
 set zone-policy zone DMZ interface eth1
+
 set zone-policy zone LAN interface eth2
+
 
 # Set zone to and from
 set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
+
 set zone-policy zone WAN interface 'eth0'
+
 commit
+
 save
+
 
 
 **Firewall Rule Creation**
