@@ -14,8 +14,11 @@ https://docs.vyos.io/en/equuleus/installation/update.html
 
 configure
 # Assign zone to apdater
+
 `set zone-policy zone WAN interface eth0`
+
 `set zone-policy zone DMZ interface eth1`
+
 `set zone-policy zone LAN interface eth2`
 
 
@@ -32,17 +35,23 @@ configure
 
 **Firewall Rule Creation**
 # Default rules
+
 ``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'``
+
 ``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log``
 
 
 # rule 1 is for two conditions, to allow established connections back out again, the second would be to have an open rule where all connections are allowed.
+
 ``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'``
+
 ``set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'``
 
 
 # Creating a rule
+
 `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 action 'accept'`
+
 `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 description 'wazuh agent communications with wazuh'`
 
 `set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 destination address '172.16.200.10'`
