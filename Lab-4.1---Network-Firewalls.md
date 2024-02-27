@@ -27,24 +27,24 @@ save
 
 **Firewall Rule Creation**
 # Default rules
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> default-action 'drop'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> enable-default-log`
 
 # rule 1 is for two conditions, to allow established connections back out again, the second would be to have an open rule where all connections are allowed.
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 action 'accept'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 1 state established 'enable'`
 
 # Creating a rule
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 action 'accept'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 description 'wazuh agent communications with wazuh'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 destination address '172.16.200.10'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 destination port '1514-1515'
-set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 protocol 'tcp'
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 action 'accept'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 description 'wazuh agent communications with wazuh'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 destination address '172.16.200.10'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 destination port '1514-1515'`
+`set firewall name <NETWORK-NAME>-to-<NETWORK-NAME-2> rule 10 protocol 'tcp'`
 
 **Vyos Config**
 fw-mgmt
 All commands so far:
-set firewall name LAN-to-MGMT default-action 'drop'
+`set firewall name LAN-to-MGMT default-action 'drop'`
 set firewall name LAN-to-MGMT enable-default-log
 set firewall name LAN-to-MGMT rule 1 action 'accept'
 set firewall name LAN-to-MGMT rule 1 state established 'enable'
