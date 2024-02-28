@@ -11,3 +11,5 @@ Welcome to the SEC-350 wiki!
 [[Lab 3.2 - Wazuh]]
 
 [[Lab 4.1 - Network Firewalls]]
+
+[[Lab 5.1 - Wazuh WAF]]
