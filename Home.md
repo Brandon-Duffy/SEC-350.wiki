@@ -15,3 +15,5 @@ Welcome to the SEC-350 wiki!
 [[Lab 5.1 - Wazuh WAF]]
 
 [[Lab 6.1 - Port Forwarding and Jumpbox]]
+
+[[Assessment Prep / Configs]]
