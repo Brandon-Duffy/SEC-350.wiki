@@ -18,4 +18,4 @@ Welcome to the SEC-350 wiki!
 
 [[Assessment Prep / Configs]]
 
-[[Project 2 VPN]
+[[Project 2 VPN]]
