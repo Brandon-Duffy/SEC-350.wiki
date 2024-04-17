@@ -17,3 +17,5 @@ Welcome to the SEC-350 wiki!
 [[Lab 6.1 - Port Forwarding and Jumpbox]]
 
 [[Assessment Prep / Configs]]
+
+[[Project 2 VPN]
